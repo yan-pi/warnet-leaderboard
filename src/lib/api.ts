@@ -1,14 +1,4 @@
-import type { ApiResponse, Team, WarnetNode } from "@/types";
-
-const API_URL = "http://146.190.187.242/leaderboard/api/node-data";
-
-export async function fetchNodeData(): Promise<ApiResponse> {
-  const res = await fetch(API_URL, { next: { revalidate: 10 } });
-  if (!res.ok) {
-    throw new Error(`API request failed: ${res.status} ${res.statusText}`);
-  }
-  return res.json() as Promise<ApiResponse>;
-}
+import type { Team, WarnetNode } from "@/types";
 
 function extractTeamName(nodeName: string): string | null {
   const parts = nodeName.split("-");
