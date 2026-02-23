@@ -1,13 +1,21 @@
 "use client";
 
+import { useEffect } from "react";
 import { useNodeData } from "@/lib/use-node-data";
 import { groupNodesByTeam, getSpecialNodes } from "@/lib/api";
+import { fireDownConfetti } from "@/lib/confetti";
 import { StatsBar } from "./StatsBar";
 import { TeamCard } from "./TeamCard";
 import { BlockTable } from "./BlockTable";
 
 export function Dashboard() {
-  const { data, error, lastUpdated } = useNodeData();
+  const { data, error, lastUpdated, newlyDownedIds } = useNodeData();
+
+  useEffect(() => {
+    if (newlyDownedIds.size > 0) {
+      fireDownConfetti(newlyDownedIds.size);
+    }
+  }, [newlyDownedIds]);
 
   if (error && !data) {
     return (
@@ -79,7 +87,11 @@ export function Dashboard() {
         <h2 className="mb-4 text-xl font-semibold">Teams</h2>
         <div className="flex flex-col gap-3">
           {teams.map((team) => (
-            <TeamCard key={team.name} team={team} />
+            <TeamCard
+              key={team.name}
+              team={team}
+              newlyDownedIds={newlyDownedIds}
+            />
           ))}
         </div>
       </section>
